@@ -21,7 +21,7 @@ final class Board {
         this.turn = turn;
         for (Car car : layout) {
             if (car.id() < 'A' || car.id() > 'Z' || cars.containsKey(car.id())
-                    || car.length() < 1 || car.length() > 100) {
+                    || car.length() < 2 || car.length() > 100) {
                 throw new IllegalArgumentException("Hibás jármű.");
             }
             cars.put(car.id(), car);

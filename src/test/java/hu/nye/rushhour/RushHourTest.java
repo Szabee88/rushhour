@@ -55,7 +55,7 @@ class RushHourTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", "C 1 1 H 2", "C 1 6 H 2", "A 1 4 H 2", "C 1 4 X 2", "C 1 4 H 0"})
+    @ValueSource(strings = {"", "C 1 1 H 2", "C 1 6 H 2", "A 1 4 H 2", "C 1 4 X 2", "C 1 4 H 0", "C 1 4 H 1"})
     void rejectsBrokenLayouts(String extra) {
         String input = extra.isEmpty() ? "" : OPEN + "\n" + extra;
         assertThrows(IllegalArgumentException.class, () -> Saves.parse(input));
