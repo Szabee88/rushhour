@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.db
+*.log
+allas.txt
+mentes.xml
