@@ -29,7 +29,7 @@ A humán játékos kezd. A saját sorában A jobbra, B balra távozik. A sor- é
 | top | Ranglista az automatikusan létrejövő helyi H2 adatbázisból |
 | sugo / vege | Súgó / kilépés |
 
-Minden fájl a munkamappához képest értendő. Mentéskor az előző azonos típusú mentés felülíródik. Újraindítás után adj meg egy nevet, majd írd be, hogy folytat. Az XML visszaállítja a mentett nevet is. A gép következő véletlen döntése eltérhet. A ranglista külön él, újrajátszott mentés győzelme is beleszámít.
+Minden fájl a munkamappához képest értendő. Az `xml proba` a mentes-proba.xml fájlba menti a táblát, a játékos nevét és azt, ki következik. A `folytat proba` ezt tölti vissza. A név 1–40 angol betűből, számból, kötőjelből vagy aláhúzásból állhat, kis- és nagybetűtől függetlenül. Azonos névvel felülírod a korábbi mentést. Név nélkül továbbra is a mentes.xml használható. Újraindítás után adj meg egy nevet, majd írd be, hogy folytat. Az XML visszaállítja a mentett nevet is. A gép következő véletlen döntése eltérhet. A ranglista külön él, újrajátszott mentés győzelme is beleszámít.
 
 ## Pályafájl
 Alapesetben a palya.txt töltődik be. Másik fájl útvonalát első argumentumként adhatod meg. Hibás vagy hiányzó indítófájlnál a beépített 6×12-es pálya indul. Játék közben hibás betöltésnél a régi állás marad.

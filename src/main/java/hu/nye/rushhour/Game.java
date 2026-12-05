@@ -70,8 +70,8 @@ final class Game {
             if (!input.hasNextLine()) {
                 return;
             }
-            String line = input.nextLine().strip().toUpperCase(Locale.ROOT);
-            if (line.equals("VEGE")) {
+            String line = input.nextLine().strip();
+            if (line.equalsIgnoreCase("VEGE")) {
                 return;
             }
             try {
@@ -92,7 +92,21 @@ final class Game {
 
     private void command(String line, Board board) throws IOException, SQLException {
         Path txt = folder.resolve("allas.txt");
-        Path xml = folder.resolve("mentes.xml");
+        String[] parts = line.split("\\s+", 2);
+        String action = parts[0].toUpperCase(Locale.ROOT);
+        if (action.equals("XML") || action.equals("FOLYTAT")) {
+            Path file = parts.length == 1 ? folder.resolve("mentes.xml") : namedSave(parts[1]);
+            if (action.equals("XML")) {
+                Saves.save(file, session);
+                System.out.println("Meccs mentve: " + file.getFileName());
+            } else {
+                session = Saves.restore(file);
+                scores.register(session.name());
+                System.out.println("Meccs betöltve: " + file.getFileName());
+            }
+            return;
+        }
+        line = line.toUpperCase(Locale.ROOT);
         switch (line) {
             case "SUGO" -> help();
             case "TOP" -> ranking();
@@ -103,14 +117,6 @@ final class Game {
                 System.out.println("Pálya mentve: allas.txt");
             }
             case "TOLT" -> session = new Session(session.name(), Saves.parse(Files.readString(txt)));
-            case "XML" -> {
-                Saves.save(xml, session);
-                System.out.println("Meccs mentve: mentes.xml");
-            }
-            case "FOLYTAT" -> {
-                session = Saves.restore(xml);
-                scores.register(session.name());
-            }
             default -> {
                 if (!line.matches("[A-Z]\\s+[+-]?[0-9]+")) {
                     throw new IllegalArgumentException("Példa: C -1. Súgó: sugo");
@@ -118,6 +124,13 @@ final class Game {
                 board.play(new Move(line.charAt(0), Integer.parseInt(line.substring(1).strip())));
             }
         }
+    }
+
+    private Path namedSave(String name) {
+        if (!name.matches("[a-zA-Z0-9_-]{1,40}")) {
+            throw new IllegalArgumentException("Mentésnév: 1–40 angol betű, szám, kötőjel vagy aláhúzás.");
+        }
+        return folder.resolve("mentes-" + name.toLowerCase(Locale.ROOT) + ".xml");
     }
 
     private void ranking() throws SQLException {
@@ -131,7 +144,8 @@ final class Game {
                 Bármelyik autót mozgathatod. Pozitív: jobbra/le. Negatív: balra/fel.
                 Példa: C -1 | lista: szabályos távok | top: ranglista | vege: kilépés
                 ment / tolt: TXT | xml / folytat: teljes meccs | sugo
-                A mentés felülírja az előző azonos típusú mentést.
+                Névvel: xml proba | folytat proba. Név nélkül: mentes.xml.
+                Azonos fájlba mentve a korábbi állás felülíródik.
                 """);
     }
 

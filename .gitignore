@@ -9,3 +9,4 @@ target/
 *.log
 allas.txt
 mentes.xml
+mentes-*.xml
